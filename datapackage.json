@@ -5,8 +5,8 @@
   "status": "structured",
   "licenses": [
     {
-      "name": "Author usage terms",
-      "title": "No standard licence; author permits free reuse, attribution optional",
+      "name": "CC-BY-4.0",
+      "title": "CC BY 4.0 for this compilation; the source data is under Aswath Damodaran's usage terms (free reuse, acknowledgement optional, no standard licence)",
       "path": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datahistory.html"
     }
   ],
