@@ -1,13 +1,13 @@
 {
   "name": "us-asset-returns",
   "title": "US historical stock, bill and bond series",
-  "description": "Annual US large-cap stock returns, a 3-month Treasury bill average-rate proxy and a modelled 10-year Treasury bond return, 1928–2025. Frozen Damodaran workbook snapshot with full-precision fractions and checked compounded indexes.",
+  "description": "Annual returns on US large-company stocks, 3-month Treasury bills and 10-year Treasury bonds, 1928–2025, from Aswath Damodaran. Starting at 100 in 1928, the stock series reached about 1.2 million by 2025, against about 7,700 for bonds.",
   "status": "structured",
   "licenses": [
     {
-      "name": "CC-BY-4.0",
-      "title": "CC BY 4.0 for DataHub compilation contributions; upstream author supplies separate permissive usage terms (see README)",
-      "path": "https://creativecommons.org/licenses/by/4.0/"
+      "name": "Author usage terms",
+      "title": "No standard licence; author permits free reuse, attribution optional",
+      "path": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datahistory.html"
     }
   ],
   "sources": [
