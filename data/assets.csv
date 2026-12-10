@@ -1,0 +1,4 @@
+asset,label,interpretation
+stocks,"US large-cap stocks, including dividends",S&P 500 from 1957; earlier large-company indexes backfilled by the author. Annual price change plus dividends; distributions reinvested for compounding.
+treasury_bills,3-month Treasury bill annual-average-rate proxy,"Annual average 3-month Treasury bill rate used as a return proxy, not a realized rolling-bill investment return. Compounding this proxy is illustrative."
+treasury_bonds,10-year Treasury bond model,"Author-modelled return from constant-maturity 10-year yield repricing plus coupon income, resetting maturity to 10 years. Not the holding-period return of one aging bond or a coupon yield."

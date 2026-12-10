@@ -1,0 +1,297 @@
+{
+  "name": "us-asset-returns",
+  "title": "US historical stock, bill and bond series",
+  "description": "Annual US large-cap stock returns, a 3-month Treasury bill average-rate proxy and a modelled 10-year Treasury bond return, 1928–2025. Frozen Damodaran workbook snapshot with full-precision fractions and checked compounded indexes.",
+  "status": "structured",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "CC BY 4.0 for DataHub compilation contributions; upstream author supplies separate permissive usage terms (see README)",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Aswath Damodaran historical return workbook: numerical source",
+      "path": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/histretSP.xls"
+    },
+    {
+      "title": "Author historical-return page: contextual source, differs numerically from frozen workbook",
+      "path": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html"
+    },
+    {
+      "title": "Author data usage terms",
+      "path": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datahistory.html"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-10"
+  },
+  "resources": [
+    {
+      "name": "annual-returns",
+      "path": "data/annual-returns.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year, 1928–2025. Values cover the year; compounded values are year-end."
+          },
+          {
+            "name": "asset",
+            "type": "string",
+            "description": "Series identifier; definitions in assets.csv. stocks includes dividends; treasury_bills is an average-rate proxy; treasury_bonds is the author constant-10-year repricing model."
+          },
+          {
+            "name": "return_fraction",
+            "type": "number",
+            "description": "Original full-precision workbook value as a decimal fraction. For bills this is the annual average 3-month bill rate, not a realized rolling return."
+          },
+          {
+            "name": "return_percent",
+            "type": "number",
+            "description": "100 × return_fraction, without display rounding. Interpretation depends on asset; bill values are average-yield proxies."
+          },
+          {
+            "name": "compounded_index",
+            "type": "number",
+            "description": "100 × cumulative product of (1 + return_fraction), starting at 100 at the beginning of 1928. Year-end nominal values; all 294 values checked against workbook cumulative columns. Illustrative bill-rate compounding is not realized investment performance."
+          }
+        ],
+        "primaryKey": [
+          "year",
+          "asset"
+        ]
+      }
+    },
+    {
+      "name": "assets",
+      "path": "data/assets.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "asset",
+            "type": "string",
+            "description": "Identifier used in annual-returns.csv."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "description": "Human-readable series name."
+          },
+          {
+            "name": "interpretation",
+            "type": "string",
+            "description": "Source construction and limitations from the workbook Explanations and FAQ sheet."
+          }
+        ],
+        "primaryKey": [
+          "asset"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "compounded-index",
+      "title": "Compounded series, starting at 100 in early 1928",
+      "description": "Year-end values on a logarithmic scale. Nominal, before fees and taxes. The bill line compounds an average-rate proxy, and the bond line uses the author’s constant-10-year model; neither is a direct investment track record.",
+      "resourceName": "annual-returns",
+      "specType": "plot",
+      "spec": {
+        "height": 420,
+        "marginLeft": 85,
+        "x": {
+          "tickFormat": "d",
+          "label": null
+        },
+        "y": {
+          "type": "log",
+          "grid": true,
+          "label": "Compounded index (start of 1928 = 100)"
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "year",
+            "y": "compounded_index",
+            "stroke": "#2563eb",
+            "tip": true,
+            "filter": [
+              {
+                "field": "asset",
+                "eq": "stocks"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2025,
+                "value": 1157009.0876078464,
+                "label": "Stocks, including dividends"
+              }
+            ],
+            "x": "year",
+            "y": "value",
+            "text": "label",
+            "fill": "#2563eb",
+            "textAnchor": "end",
+            "dx": -6,
+            "dy": -10
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "compounded_index",
+            "stroke": "#b45309",
+            "tip": true,
+            "filter": [
+              {
+                "field": "asset",
+                "eq": "treasury_bonds"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2025,
+                "value": 7717.56285307214,
+                "label": "10-year bond model"
+              }
+            ],
+            "x": "year",
+            "y": "value",
+            "text": "label",
+            "fill": "#b45309",
+            "textAnchor": "end",
+            "dx": -6,
+            "dy": -10
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "compounded_index",
+            "stroke": "#15803d",
+            "tip": true,
+            "filter": [
+              {
+                "field": "asset",
+                "eq": "treasury_bills"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2025,
+                "value": 2578.296122263162,
+                "label": "Bill average-rate proxy"
+              }
+            ],
+            "x": "year",
+            "y": "value",
+            "text": "label",
+            "fill": "#15803d",
+            "textAnchor": "end",
+            "dx": -6,
+            "dy": -10
+          }
+        ]
+      }
+    },
+    {
+      "name": "annual-stock-and-bond-values",
+      "title": "Annual stocks and Treasury-bond model returns",
+      "description": "Stocks include dividends. The bond series is the author’s constant-10-year yield-repricing model, not the coupon yield or the return from holding one aging bond.",
+      "resourceName": "annual-returns",
+      "specType": "plot",
+      "spec": {
+        "height": 380,
+        "marginLeft": 65,
+        "x": {
+          "tickFormat": "d",
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "label": "Annual return (%)"
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "year",
+            "y": "return_percent",
+            "stroke": "#2563eb",
+            "tip": true,
+            "filter": [
+              {
+                "field": "asset",
+                "eq": "stocks"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2025,
+                "value": 17.723658237597398,
+                "label": "Stocks, including dividends"
+              }
+            ],
+            "x": "year",
+            "y": "value",
+            "text": "label",
+            "fill": "#2563eb",
+            "textAnchor": "end",
+            "dx": -6,
+            "dy": -10
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "return_percent",
+            "stroke": "#b45309",
+            "tip": true,
+            "filter": [
+              {
+                "field": "asset",
+                "eq": "treasury_bonds"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2025,
+                "value": 7.795480870767396,
+                "label": "10-year bond model"
+              }
+            ],
+            "x": "year",
+            "y": "value",
+            "text": "label",
+            "fill": "#b45309",
+            "textAnchor": "end",
+            "dx": -6,
+            "dy": -10
+          }
+        ]
+      }
+    }
+  ]
+}

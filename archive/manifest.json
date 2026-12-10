@@ -1,0 +1,23 @@
+[
+  {
+    "file": "histretSP.xls",
+    "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/histretSP.xls",
+    "bytes": 527872,
+    "sha256": "28b8110916a15a4dcc11c87c6422510704608ddedcdfa67a1298abdc22e49c69",
+    "retrieved": "2026-12-10"
+  },
+  {
+    "file": "source-table.html",
+    "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+    "bytes": 656121,
+    "sha256": "127c772f0fea8763391dbf2c1c7d3ecd3a07ca2b23f81ab47af58b529e2b5647",
+    "retrieved": "2026-12-10"
+  },
+  {
+    "file": "usage-rules.html",
+    "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datahistory.html",
+    "bytes": 14139,
+    "sha256": "6d8ccb3d77715d951c8fa1ccf76654396fbf4f4bbcf8cb87487ac26656bb04aa",
+    "retrieved": "2026-12-10"
+  }
+]

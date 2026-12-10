@@ -1,0 +1,12 @@
+archive
+scripts
+AGENTS.md
+build.py
+requirements.txt
+.venv
+__pycache__
+.github
+.gitignore
+.datahubignore
+.git
+config.json
