@@ -1,7 +1,7 @@
 {
   "name": "us-asset-returns",
   "title": "US historical stock, bill and bond series",
-  "description": "Annual returns on US large-company stocks, 3-month Treasury bills and 10-year Treasury bonds, 1928–2025, from Aswath Damodaran. Starting at 100 in 1928, the stock series reached about 1.2 million by 2025, against about 7,700 for bonds.",
+  "description": "$100 put into US stocks at the start of 1928 would have grown to about $1.2 million by the end of 2025 with dividends reinvested, against about $7,700 in 10-year Treasury bonds. Annual returns on US large-company stocks, 3-month Treasury bills and 10-year Treasury bonds, 1928–2025, from Aswath Damodaran.",
   "status": "structured",
   "licenses": [
     {
@@ -102,7 +102,7 @@
   "views": [
     {
       "name": "compounded-index",
-      "title": "Compounded series, starting at 100 in early 1928",
+      "title": "$100 in US stocks in 1928 grew to $1.2 million by 2025, against $7,700 in Treasury bonds",
       "description": "Year-end values on a logarithmic scale. Nominal, before fees and taxes. The bill line compounds an average-rate proxy, and the bond line uses the author’s constant-10-year model; neither is a direct investment track record.",
       "resourceName": "annual-returns",
       "specType": "plot",
@@ -214,7 +214,7 @@
     },
     {
       "name": "annual-stock-and-bond-values",
-      "title": "Annual stocks and Treasury-bond model returns",
+      "title": "Stocks swing far more than bonds year to year: from -44% in 1931 to +53% in 1954",
       "description": "Stocks include dividends. The bond series is the author’s constant-10-year yield-repricing model, not the coupon yield or the return from holding one aging bond.",
       "resourceName": "annual-returns",
       "specType": "plot",
@@ -234,7 +234,7 @@
             "type": "line",
             "x": "year",
             "y": "return_percent",
-            "stroke": "#2563eb",
+            "stroke": "#111827",
             "tip": true,
             "filter": [
               {
@@ -255,7 +255,7 @@
             "x": "year",
             "y": "value",
             "text": "label",
-            "fill": "#2563eb",
+            "fill": "#111827",
             "textAnchor": "end",
             "dx": -6,
             "dy": -10
@@ -264,7 +264,7 @@
             "type": "line",
             "x": "year",
             "y": "return_percent",
-            "stroke": "#b45309",
+            "stroke": "#8b929d",
             "tip": true,
             "filter": [
               {
@@ -285,7 +285,7 @@
             "x": "year",
             "y": "value",
             "text": "label",
-            "fill": "#b45309",
+            "fill": "#8b929d",
             "textAnchor": "end",
             "dx": -6,
             "dy": -10

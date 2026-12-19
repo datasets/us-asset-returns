@@ -1,4 +1,4 @@
-Annual US large-cap stock returns, a Treasury-bill rate proxy and a modelled Treasury-bond return from Aswath Damodaran's historical workbook. The package contains 98 years, 1928–2025, for each of three series, plus their compounded indexes. The three series have different constructions; their definitions matter when comparing them.
+$100 put into US stocks at the start of 1928 would have grown to about $1.2 million by the end of 2025 with dividends reinvested, against about $7,700 in 10-year Treasury bonds. Annual US large-cap stock returns, a Treasury-bill rate proxy and a modelled Treasury-bond return from Aswath Damodaran's historical workbook. The package contains 98 years, 1928–2025, for each of three series, plus their compounded indexes. The three series have different constructions; their definitions matter when comparing them.
 
 ## What stands out
 
