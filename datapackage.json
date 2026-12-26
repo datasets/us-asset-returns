@@ -103,118 +103,286 @@
     {
       "name": "compounded-index",
       "title": "$100 in US stocks in 1928 grew to $1.2 million by 2025, against $7,700 in Treasury bonds",
-      "description": "Year-end values on a logarithmic scale. Nominal, before fees and taxes. The bill line compounds an average-rate proxy, and the bond line uses the author’s constant-10-year model; neither is a direct investment track record.",
-      "resourceName": "annual-returns",
-      "specType": "plot",
+      "description": "What $100 invested at the start of 1928 was worth at the end of each year, on a scale where each step is ten times the last. Nominal, before fees and taxes. The bill line compounds an average-rate proxy, and the bond line uses the author’s constant-10-year model; neither is a direct investment track record.",
+      "specType": "vega-lite",
       "spec": {
-        "height": 420,
-        "marginLeft": 85,
-        "x": {
-          "tickFormat": "d",
-          "label": null
-        },
-        "y": {
-          "type": "log",
-          "grid": true,
-          "label": "Compounded index (start of 1928 = 100)",
-          "domain": [
-            30,
-            10000000
-          ]
-        },
-        "marks": [
+        "width": "container",
+        "height": 400,
+        "layer": [
           {
-            "type": "line",
-            "x": "year",
-            "y": "compounded_index",
-            "stroke": "#2563eb",
-            "tip": true,
-            "filter": [
+            "transform": [
               {
-                "field": "asset",
-                "eq": "stocks"
-              }
-            ]
-          },
-          {
-            "type": "text",
-            "staticData": [
+                "calculate": "toNumber(datum.year)",
+                "as": "yr"
+              },
               {
-                "year": 2025,
-                "value": 1157009.0876078464,
-                "label": "Stocks, including dividends"
+                "calculate": "toNumber(datum.compounded_index)",
+                "as": "v"
               }
             ],
-            "x": "year",
-            "y": "value",
-            "text": "label",
-            "fill": "#2563eb",
-            "textAnchor": "end",
-            "dx": -6,
-            "dy": -10
-          },
-          {
-            "type": "line",
-            "x": "year",
-            "y": "compounded_index",
-            "stroke": "#b45309",
-            "tip": true,
-            "filter": [
-              {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    1928,
+                    2025
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "title": null,
+                  "format": "d",
+                  "tickCount": 6
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "scale": {
+                  "type": "log",
+                  "domain": [
+                    30,
+                    3000000
+                  ]
+                },
+                "axis": {
+                  "title": "Value of $100 invested in 1928",
+                  "values": [
+                    100,
+                    1000,
+                    10000,
+                    100000,
+                    1000000
+                  ],
+                  "labelExpr": "datum.value >= 1000000 ? '$1 million' : '$' + format(datum.value, ',')"
+                }
+              },
+              "color": {
                 "field": "asset",
-                "eq": "treasury_bonds"
-              }
-            ]
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "stocks",
+                    "treasury_bonds",
+                    "treasury_bills"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#b45309",
+                    "#2563eb"
+                  ]
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "asset",
+                  "title": "Investment"
+                },
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Value ($)",
+                  "format": ",.0f"
+                }
+              ]
+            }
           },
           {
-            "type": "text",
-            "staticData": [
-              {
-                "year": 2025,
-                "value": 7717.56285307214,
-                "label": "10-year Treasury bonds"
-              }
-            ],
-            "x": "year",
-            "y": "value",
-            "text": "label",
-            "fill": "#b45309",
-            "textAnchor": "end",
-            "dx": -6,
-            "dy": -10
-          },
-          {
-            "type": "line",
-            "x": "year",
-            "y": "compounded_index",
-            "stroke": "#15803d",
-            "tip": true,
-            "filter": [
-              {
+            "data": {
+              "values": [
+                {
+                  "asset": "stocks",
+                  "yr": 1978,
+                  "v": 60000,
+                  "t": "Stocks"
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "fontWeight": "bold",
+              "fontSize": 12
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    1928,
+                    2025
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "title": null,
+                  "format": "d",
+                  "tickCount": 6
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "t"
+              },
+              "color": {
                 "field": "asset",
-                "eq": "treasury_bills"
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "stocks",
+                    "treasury_bonds",
+                    "treasury_bills"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#b45309",
+                    "#2563eb"
+                  ]
+                }
               }
-            ]
+            }
           },
           {
-            "type": "text",
-            "staticData": [
-              {
-                "year": 2025,
-                "value": 2578.296122263162,
-                "label": "3-month Treasury bills"
+            "data": {
+              "values": [
+                {
+                  "asset": "treasury_bonds",
+                  "yr": 2024,
+                  "v": 18000,
+                  "t": "10-year bonds"
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "fontWeight": "bold",
+              "fontSize": 12
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    1928,
+                    2025
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "title": null,
+                  "format": "d",
+                  "tickCount": 6
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "t"
+              },
+              "color": {
+                "field": "asset",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "stocks",
+                    "treasury_bonds",
+                    "treasury_bills"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#b45309",
+                    "#2563eb"
+                  ]
+                }
               }
-            ],
-            "x": "year",
-            "y": "value",
-            "text": "label",
-            "fill": "#15803d",
-            "textAnchor": "end",
-            "dx": -6,
-            "dy": 34
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "asset": "treasury_bills",
+                  "yr": 2024,
+                  "v": 900,
+                  "t": "3-month bills"
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "fontWeight": "bold",
+              "fontSize": 12
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    1928,
+                    2025
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "title": null,
+                  "format": "d",
+                  "tickCount": 6
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "t"
+              },
+              "color": {
+                "field": "asset",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "stocks",
+                    "treasury_bonds",
+                    "treasury_bills"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#b45309",
+                    "#2563eb"
+                  ]
+                }
+              }
+            }
           }
         ]
-      }
+      },
+      "resources": [
+        "annual-returns"
+      ]
     },
     {
       "name": "annual-stock-and-bond-values",
