@@ -172,7 +172,7 @@
               {
                 "year": 2025,
                 "value": 7717.56285307214,
-                "label": "10-year bond model"
+                "label": "10-year Treasury bonds"
               }
             ],
             "x": "year",
@@ -202,7 +202,7 @@
               {
                 "year": 2025,
                 "value": 2578.296122263162,
-                "label": "Bill average-rate proxy"
+                "label": "3-month Treasury bills"
               }
             ],
             "x": "year",
@@ -211,7 +211,7 @@
             "fill": "#15803d",
             "textAnchor": "end",
             "dx": -6,
-            "dy": 18
+            "dy": 34
           }
         ]
       }
@@ -283,7 +283,7 @@
               {
                 "year": 2025,
                 "value": 7.795480870767396,
-                "label": "10-year bond model"
+                "label": "10-year Treasury bonds"
               }
             ],
             "x": "year",
