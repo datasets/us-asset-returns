@@ -118,7 +118,7 @@
           "grid": true,
           "label": "Compounded index (start of 1928 = 100)",
           "domain": [
-            60,
+            30,
             10000000
           ]
         },
@@ -211,7 +211,7 @@
             "fill": "#15803d",
             "textAnchor": "end",
             "dx": -6,
-            "dy": -10
+            "dy": 18
           }
         ]
       }
