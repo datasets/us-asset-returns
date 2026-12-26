@@ -116,7 +116,11 @@
         "y": {
           "type": "log",
           "grid": true,
-          "label": "Compounded index (start of 1928 = 100)"
+          "label": "Compounded index (start of 1928 = 100)",
+          "domain": [
+            60,
+            10000000
+          ]
         },
         "marks": [
           {
